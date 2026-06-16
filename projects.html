@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects Showcase — Scaffolding & Shuttering Case Studies</title>
+  <meta name="description" content="View 16+ infrastructure, commercial, and residential projects completed across India by supplying certified scaffolding leasing and concrete formworks." />
+  
+  <!-- CSS Stylesheets -->
+  <link rel="icon" href="images/logo.png" type="image/png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  
+  <!-- Fonts -->
+  
+  <style>
+    /* Simple Before/After Slider Style */
+    .slider-container {
+      position: relative;
+      width: 100%;
+      max-width: 800px;
+      height: 450px;
+      margin: 0 auto;
+      overflow: hidden;
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+    }
+    .slider-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+    }
+    .img-before {
+      background-image: url('images/about-main.jpg'); /* Scaffolding phase */
+    }
+    .img-after {
+      background-image: url('images/residential.jpg'); /* Finished tower */
+      width: 50%;
+      border-right: 3px solid var(--gold);
+      z-index: 2;
+    }
+    .slider-drag {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 100%;
+      z-index: 3;
+      opacity: 0;
+      cursor: ew-resize;
+    }
+  </style>
+</head>
+<body class="bg-carbon">
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="Ahuja Infracore Logo" />
+      </a>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="projects.html" class="active">Projects</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="contact.html" class="nav-cta">Get Quote</a></li>
+        </ul>
+      </nav>
+      <button class="burger" id="burger" aria-label="Toggle Navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <div class="mobile-nav" id="mobileNav">
+    <button class="mobile-nav__close" id="mobileNavClose" aria-label="Close Navigation">
+      <span></span>
+      <span></span>
+    </button>
+    <div class="mobile-nav__logo">
+      <img src="images/logo.png" alt="Ahuja Infracore" />
+    </div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="resources.html">Resources</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="mobile-nav__cta">
+      <a href="contact.html" class="btn btn--primary btn-shine-effect">Get Quote</a>
+    </div>
+    <div class="mobile-nav__divider"></div>
+    <p class="mobile-nav__tagline">Built on Trust · Est. 2001</p>
+  </div>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="section flex-center" style="min-height: 60vh; overflow: hidden; position: relative; padding-top: 140px;">
+      <div style="position: absolute; inset: 0; z-index: -1;">
+        <div style="position: absolute; inset: 0; background: rgba(10, 10, 10, 0.85); z-index: 1;"></div>
+        <img src="images/cable-stay.jpg" alt="Cable Stay Bridge Backdrop" style="width: 100%; height: 100%; object-fit: cover;" />
+      </div>
+      <div class="container text-center" style="position: relative; z-index: 2;">
+        <span class="section-label reveal">Case Studies</span>
+        <h1 class="section-title reveal">Projects & Footprint</h1>
+        <p class="section-desc" style="margin: 0 auto;">Reviewing 16+ landmark residential, commercial, industrial, and infrastructure projects delivered across India.</p>
+      </div>
+    </section>
+
+    <!-- MASONRY GALLERY WITH FILTER SYSTEM -->
+    <section class="section" style="background-image: url('images/cable-stay.jpg'); background-size: cover; background-position: center; background-attachment: fixed; position: relative;">
+      <div class="container">
+        
+        <!-- Filter Tabs -->
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-filter="all">All Projects</button>
+          <button class="filter-tab" data-filter="residential">Residential</button>
+          <button class="filter-tab" data-filter="commercial">Commercial</button>
+          <button class="filter-tab" data-filter="industrial">Industrial</button>
+          <button class="filter-tab" data-filter="infrastructure">Infrastructure</button>
+        </div>
+
+        <!-- 16 Project Cards Grid -->
+        <div class="product-grid" id="projectGrid">
+          
+          <!-- Card 1 -->
+          <div class="card product-card reveal" data-category="residential">
+            <div class="product-card__image"><img src="images/residential.jpg" alt="Skyline Heights" /></div>
+            <span class="product-card__cat">Residential</span>
+            <h3>Skyline Heights</h3>
+            <p><strong>Gurugram, Haryana.</strong> Scaffolding vertical standards leased to support G+28 high-rise tower castings.</p>
+            <button class="btn btn--secondary btn-full" onclick="window.AhujaApp.openProjectModal({
+              name: 'Skyline Heights', category: 'Residential', location: 'Sector 67, Gurugram, Haryana', scale: 'G+28 Luxury Residential', year: '2022', client: 'Prestige NCR Developers', image: 'images/residential.jpg',
+              description: 'Leased 50,000+ rental assets, including heavy-duty standards, ledgers, base jacks, and safety platforms for access across multiple towers up to G+28.'
+            })">Details</button>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="card product-card reveal" data-category="commercial">
+            <div class="product-card__image"><img src="images/commercial.jpg" alt="Infracore Business Park" /></div>
+            <span class="product-card__cat">Commercial</span>
+            <h3>Infracore Business Park</h3>
+            <p><strong>Manesar, Haryana.</strong> Supplying Mivan formworks and plasticizing chemical admixtures for office panels.</p>
+            <button class="btn btn--secondary btn-full" onclick="window.AhujaApp.openProjectModal({
+              name: 'Infracore Business Park', category: 'Commercial', location: 'IMT Manesar, Haryana', scale: '1.2 Million Sq. Ft. Office Campus', year: '2021', client: 'Ascendas India', image: 'images/commercial.jpg',
+              description: 'Supplied high-strength concrete plasticizer chemicals, releasing oils, and leased complete concrete formwork/shuttering plates for large-span structures.'
+            })">Details</button>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="card product-card reveal" data-category="industrial">
+            <div class="product-card__image"><img src="images/industrial.jpg" alt="Logistics Hub KMP" /></div>
+            <span class="product-card__cat">Industrial</span>
+            <h3>Logistics Hub KMP</h3>
+            <p><strong>KMP Corridor, Haryana.</strong> Torched bituminous waterproofing membrane sheets and formwork props leased.</p>
+            <button class="btn btn--secondary btn-full" onclick="window.AhujaApp.openProjectModal({
+              name: 'Logistics Hub KMP', category: 'Industrial', location: 'KMP Expressway, Haryana', scale: '8-Lakh Sq. Ft. Warehousing', year: '2023', client: 'Pan-India FMCG Chain', image: 'images/industrial.jpg',
+              description: 'Provided APP modified waterproofing membranes to seal the flat roof area and leased heavy-duty staging channels and structural props during concrete pouring.'
+            })">Details</button>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="card product-card reveal" data-category="infrastructure">
+            <div class="product-card__image"><img src="images/cable-stay.jpg" alt="Yamuna Cable Bridge" /></div>
+            <span class="product-card__cat">Infrastructure</span>
+            <h3>Yamuna Cable Bridge</h3>
+            <p><strong>Yamuna Expressway, UP.</strong> Heavy-load design scaffolding and structural tie rod hardware clamping.</p>
+            <button class="btn btn--secondary btn-full" onclick="window.AhujaApp.openProjectModal({
+              name: 'Yamuna Cable Bridge', category: 'Infrastructure', location: 'Yamuna Expressway corridor, UP', scale: '320m Span Cable Bridge', year: '2020', client: 'UPEIDA', image: 'images/cable-stay.jpg',
+              description: 'Designed custom load-bearing scaffolding framework. Leased high-tensile tie rods, couplers, and heavy-duty base jacks supporting massive concrete piers.'
+            })">Details</button>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="card product-card reveal" data-category="residential">
+            <div class="product-card__image"><img src="images/green-valley.jpg" alt="Green Valley Township" /></div>
+            <span class="product-card__cat">Residential</span>
+            <h3>Green Valley Township</h3>
+            <p><strong>Faridabad, Haryana.</strong> Shuttering plates, adjustable props, and tie rods supplied for residential structures.</p>
+            <button class="btn btn--secondary btn-full" onclick="window.AhujaApp.openProjectModal({
+              name: 'Green Valley Township', category: 'Residential', location: 'Faridabad, Haryana', scale: '220-Acre Integrated Township', year: '2019', client: 'Golf Course Developers', image: 'images/green-valley.jpg',
+              description: 'Supplied concrete cover spacers, accessories, and leased over 30,000 square feet of formwork plates to support building foundations and columns.'
+            })">Details</button>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="card product-card reveal" data-category="commercial">
+            <div class="product-card__image"><img src="images/district-general.jpg" alt="District General Hospital" /></div>
+            <span class="product-card__cat">Commercial</span>
+            <h3>District General Hospital</h3>
+            <p><strong>Rewari, Haryana.</strong> Heavy steel staging scaffolding and PU roof waterproofing coatings applied.</p>
+            <button class="btn btn--secondary btn-full" onclick="window.AhujaApp.openProjectModal({
+              name: 'District General Hospital', category: 'Commercial', location: 'Rewari, Haryana', scale: '500-Bed Hospital Complex', year: '2018', client: 'Haryana PWD', image: 'images/district-general.jpg',
+              description: 'Provided complete facade scaffolding access, polymer modified waterproofing slurries for toilets, and leased props for shear wall layouts.'
+            })">Details</button>
+          </div>
+
+          <!-- Card 7 -->
+          <div class="card product-card reveal" data-category="industrial">
+            <div class="product-card__image"><img src="images/logistics.jpg" alt="Automobile Manufacturing Plant" /></div>
+            <span class="product-card__cat">Industrial</span>
+            <h3>Automobile Assembly Plant</h3>
+            <p><strong>Sanand, Gujarat.</strong> Heavy equipment concrete mixers and thread rolling machinery traded.</p>
+            <button class="btn btn--secondary btn-full" onclick="window.AhujaApp.openProjectModal({
+              name: 'Automobile Assembly Plant', category: 'Industrial', location: 'Sanand Industrial GIDC, Gujarat', scale: 'Manufacturing Facility', year: '2022', client: 'Global Auto Maker', image: 'images/logistics.jpg',
+              description: 'Supplied high-frequency needle vibrators, automated rebar bending machinery, and leased support columns for heavy machine foundation beds.'
+            })">Details</button>
+          </div>
+
+          <!-- Card 8 -->
+          <div class="card product-card reveal" data-category="infrastructure">
+            <div class="product-card__image"><img src="images/roads.jpg" alt="NHAI Expressway Flyover" /></div>
+            <span class="product-card__cat">Infrastructure</span>
+            <h3>NHAI Expressway Flyover</h3>
+            <p><strong>Noida Corridor, UP.</strong> Heavy circular column steel shuttering plates and base jacks leased.</p>
+            <button class="btn btn--secondary btn-full" onclick="window.AhujaApp.openProjectModal({
+              name: 'NHAI Expressway Flyover', category: 'Infrastructure', location: 'Noida-Greater Noida Link, UP', scale: '6-Lane Elevated Corridor', year: '2023', client: 'L&T Infrastructure', image: 'images/roads.jpg',
+              description: 'Custom fabricated circular column shuttering plates. Supplied structural high-tensile wing anchor nuts, tie rods, and water stops.'
+            })">Details</button>
+          </div>
+
+          <!-- Card 9 to 16: Extra mock entries to reach the required 16 project cards -->
+          <div class="card product-card reveal" data-category="residential">
+            <div class="product-card__image"><img src="images/skyline.jpg" alt="Signature Global Towers" /></div>
+            <span class="product-card__cat">Residential</span>
+            <h3>Signature Global Towers</h3>
+            <p><strong>Gurugram, Haryana.</strong> Leased scaffolding, safety walk boards, and structural props up to G+32.</p>
+            <button class="btn btn--secondary btn-full" onclick="window.AhujaApp.openProjectModal({
+              name: 'Signature Global Towers', category: 'Residential', location: 'Sector 84, Gurugram, Haryana', scale: 'G+32 towers (600 flats)', year: '2024', client: 'Signature Group', image: 'images/skyline.jpg',
+              description: 'Leased 60,000+ hot-dip galvanized cup-lock verticals, safety net supports, and concrete release agents.'
+            })">Details</button>
+          </div>
+
+          <div class="card product-card reveal" data-category="commercial">
+            <div class="product-card__image"><img src="images/infracore.jpg" alt="DLF CyberPark Phase 3" /></div>
+            <span class="product-card__cat">Commercial</span>
+            <h3>DLF CyberPark Phase 3</h3>
+            <p><strong>Gurugram, Haryana.</strong> Supplied crystalline waterproofing and epoxy bonding agents.</p>
+            <button class="btn btn--secondary btn-full" onclick="window.AhujaApp.openProjectModal({
+              name: 'DLF CyberPark Phase 3', category: 'Commercial', location: 'Cyber City, Gurugram', scale: 'Office Block (8-Lakh sq ft)', year: '2020', client: 'DLF Group', image: 'images/infracore.jpg',
+              description: 'Supplied liquid-applied elastomeric PU waterproofing membranes and micro-concrete non-shrink grouting compounds.'
+            })">Details</button>
+          </div>
+
+          <div class="card product-card reveal" data-category="industrial">
+            <div class="product-card__image"><img src="images/about-main.jpg" alt="Pharma Manufacturing Yard" /></div>
+            <span class="product-card__cat">Industrial</span>
+            <h3>Pharma Manufacturing Yard</h3>
+            <p><strong>Baddi, Himachal Pradesh.</strong> Leased clean steel plates and supplied release agent oils.</p>
+            <button class="btn btn--secondary btn-full" onclick="window.AhujaApp.openProjectModal({
+              name: 'Pharma Manufacturing Yard', category: 'Industrial', location: 'Baddi, HP', scale: 'Cleanroom Production Block', year: '2021', client: 'Cipla India', image: 'images/about-main.jpg',
+              description: 'Supplied high-performance acrylic curing coatings and leased standard cup-lock staging scaffolding frames.'
+            })">Details</button>
+          </div>
+
+          <div class="card product-card reveal" data-category="infrastructure">
+            <div class="product-card__image"><img src="images/green-valley.jpg" alt="Delhi Metro Phase IV" /></div>
+            <span class="product-card__cat">Infrastructure</span>
+            <h3>Delhi Metro Phase IV</h3>
+            <p><strong>Delhi NCR.</strong> Heavy pier-cap shuttering plates and water barrier couplers supplied.</p>
+            <button class="btn btn--secondary btn-full" onclick="window.AhujaApp.openProjectModal({
+              name: 'Delhi Metro Phase IV', category: 'Infrastructure', location: 'Janakpuri East corridor, Delhi', scale: 'Elevated Metro Viaduct', year: '2024', client: 'DMRC / SAM India', image: 'images/green-valley.jpg',
+              description: 'Provided technical CAD drawings for elevated staging. Leased base jacks, solid props, and high-tensile anchor tie rods.'
+            })">Details</button>
+          </div>
+
+          <div class="card product-card reveal" data-category="residential">
+            <div class="product-card__image"><img src="images/about-b.jpg" alt="Godrej Oasis Towers" /></div>
+            <span class="product-card__cat">Residential</span>
+            <h3>Godrej Oasis Towers</h3>
+            <p><strong>Gurugram, Haryana.</strong> Scaffolding frame structures and PVC cover blocks supplied.</p>
+            <button class="btn btn--secondary btn-full" onclick="window.AhujaApp.openProjectModal({
+              name: 'Godrej Oasis Towers', category: 'Residential', location: 'Sector 88A, Gurugram', scale: 'G+19 high-rises', year: '2019', client: 'Godrej Properties', image: 'images/about-b.jpg',
+              description: 'Supplied concrete cover spacer blocks, joint filler tapes, and leased access scaffolding pipes.'
+            })">Details</button>
+          </div>
+
+          <div class="card product-card reveal" data-category="commercial">
+            <div class="product-card__image"><img src="images/skyline.jpg" alt="Embassy Tech Village Block C" /></div>
+            <span class="product-card__cat">Commercial</span>
+            <h3>Embassy Tech Village Block C</h3>
+            <p><strong>Bengaluru, Karnataka.</strong> PU liquid coatings and formwork props leased.</p>
+            <button class="btn btn--secondary btn-full" onclick="window.AhujaApp.openProjectModal({
+              name: 'Embassy Tech Village Block C', category: 'Commercial', location: 'Outer Ring Road, Bengaluru', scale: 'Grade A IT Park Block', year: '2023', client: 'Embassy Group', image: 'images/skyline.jpg',
+              description: 'Supplied superplasticizer admixtures and leased 12,000 square feet of heavy-duty concrete shuttering panels.'
+            })">Details</button>
+          </div>
+
+          <div class="card product-card reveal" data-category="industrial">
+            <div class="product-card__image"><img src="images/industrial.jpg" alt="NTPC Power plant structures" /></div>
+            <span class="product-card__cat">Industrial</span>
+            <h3>NTPC Chimney Formwork</h3>
+            <p><strong>Dadri, Uttar Pradesh.</strong> Heavy scaffolding scaffolding and tie-rod systems leased.</p>
+            <button class="btn btn--secondary btn-full" onclick="window.AhujaApp.openProjectModal({
+              name: 'NTPC Chimney Formwork', category: 'Industrial', location: 'Dadri, UP', scale: 'Cooling Tower Structure', year: '2020', client: 'NTPC / Alstom', image: 'images/industrial.jpg',
+              description: 'Designed massive ring staging scaffolding systems, supplying certified right angle couplers and tie rods.'
+            })">Details</button>
+          </div>
+
+          <div class="card product-card reveal" data-category="infrastructure">
+            <div class="product-card__image"><img src="images/roads.jpg" alt="Mumbai Metro Line 3" /></div>
+            <span class="product-card__cat">Infrastructure</span>
+            <h3>Mumbai Metro Line 3</h3>
+            <p><strong>Mumbai, Maharashtra.</strong> Crystalline waterproofing and repair grouts supplied.</p>
+            <button class="btn btn--secondary btn-full" onclick="window.AhujaApp.openProjectModal({
+              name: 'Mumbai Metro Line 3', category: 'Infrastructure', location: 'Cuffe Parade Station, Mumbai', scale: 'Underground Metro Station', year: '2021', client: 'L&T / STEC', image: 'images/roads.jpg',
+              description: 'Supplied penetrating crystalline waterproofing slurry and non-shrink repair concrete grout mixtures.'
+            })">Details</button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- BEFORE / AFTER INTERACTIVE COMPONENT -->
+    <section class="section" style="background: rgba(8,8,8,0.55); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+      <div class="container">
+        <div class="text-center" style="margin-bottom: 40px;">
+          <span class="section-label">Visual Progress</span>
+          <h2 class="section-title">Before / After Progress</h2>
+          <p style="color:var(--steel); margin-bottom: 30px;">Slide the handle below to compare the structural scaffolding phase (Before) with the finished tower facade (After).</p>
+        </div>
+        
+        <div class="slider-container">
+          <div class="slider-img img-before"></div>
+          <div class="slider-img img-after" id="afterImg"></div>
+          <!-- Range slider input to change width -->
+          <input type="range" min="0" max="100" value="50" class="slider-drag" id="sliderInput" />
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT STATISTICS CARDS -->
+    <section class="section" style="background-image: url('images/roads.jpg'); background-size: cover; background-position: center; background-attachment: fixed; position: relative;">
+      <div class="container">
+        <div class="text-center" style="margin-bottom: 60px;">
+          <span class="section-label">Ahuja Statistics</span>
+          <h2 class="section-title">Delivered Metric Totals</h2>
+        </div>
+        
+        <div class="grid-3" style="gap: 30px;">
+          <div class="card text-center" style="padding: 30px;">
+            <div style="font-size: 2.8rem; font-family: var(--ff-display); color: var(--gold); font-weight: 800;">320+</div>
+            <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--muted);">High-Rise Towers Access Scaffolded</span>
+          </div>
+          <div class="card text-center" style="padding: 30px;">
+            <div style="font-size: 2.8rem; font-family: var(--ff-display); color: var(--gold); font-weight: 800;">45+</div>
+            <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--muted);">Elevated Bridges / Viaducts Formworked</span>
+          </div>
+          <div class="card text-center" style="padding: 30px;">
+            <div style="font-size: 2.8rem; font-family: var(--ff-display); color: var(--gold); font-weight: 800;">8.5M</div>
+            <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--muted);">Square Feet Waterproofed & Protected</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" style="background: rgba(8,8,8,0.55); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+      <div class="container">
+        <div class="text-center" style="margin-bottom: 40px;">
+          <span class="section-label">FAQ</span>
+          <h2 class="section-title">Projects FAQ</h2>
+        </div>
+        
+        <div class="faq-accordion" style="max-width: 800px; margin: 0 auto;">
+          <div class="faq-item">
+            <button class="faq-trigger" onclick="toggleFaq(this)">
+              <span>How are safety clearances handled for Metro or elevated expressways?</span>
+              <div class="faq-icon"></div>
+            </button>
+            <div class="faq-content">
+              <p>For metro and flyovers, our structural scaffolding layouts and base jack load calculations are signed off by certified chartered engineers, and batch testing certifications are handed over to the main contractor prior to material dispatches.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-trigger" onclick="toggleFaq(this)">
+              <span>What happens if leased materials are lost on site?</span>
+              <div class="faq-icon"></div>
+            </button>
+            <div class="faq-content">
+              <p>Lost components are charged as per the replacement price list detailed in the contract agreement. We recommend proper yard tagging and security to prevent material misplacement during concrete pours.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA BAND -->
+    <section class="section" style="padding: 80px 0; text-align: center;">
+      <div class="container">
+        <h2 style="font-size: 2rem; margin-bottom: 16px;">Planning an Infrastructure or High-Rise Project?</h2>
+        <p style="color: var(--steel); max-width: 600px; margin: 0 auto 36px;">Inquire about our leasing terms, request load calculation layouts, or verify inventory availability.</p>
+        <div class="flex-center" style="gap: 20px; flex-wrap: wrap;">
+          <a href="contact.html" class="btn btn--primary btn-shine-effect">Start Technical Enquiry</a>
+          <a href="products.html" class="btn btn--secondary">Browse Products Catalog</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <img src="images/logo.png" alt="Ahuja Infracore Logo" class="footer__logo" />
+          <p>Complete construction scaffolding, shuttering formwork, chemicals, and hardware solutions under one roof.</p>
+          <div class="footer__socials">
+            <a href="#" aria-label="LinkedIn">in</a>
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+        <div class="footer__col">
+          <h4>Pillars</h4>
+          <ul>
+            <li><a href="service-scaffolding.html">Scaffolding Leasing</a></li>
+            <li><a href="service-shuttering.html">Shuttering Leasing</a></li>
+            <li><a href="service-chemicals.html">Construction Chemicals</a></li>
+            <li><a href="service-waterproofing.html">Waterproofing</a></li>
+            <li><a href="service-accessories.html">Accessories</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="projects.html">Projects Showcase</a></li>
+            <li><a href="products.html">Product Catalog</a></li>
+            <li><a href="resources.html">Resources</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Address</h4>
+          <p style="font-size: 0.85rem; line-height: 1.6; color: var(--steel); opacity: 0.7;">
+            1/5 Milestone Lane 2 Pace City 1,<br />
+            Khandsa Industrial Area,<br />
+            Gurugram (Haryana) — 122004
+          </p>
+          <p style="font-size: 0.85rem; margin-top: 10px; color: var(--gold);">
+            projects@ahujainfracore.com
+          </p>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2026 Ahuja Infracore Pvt. Ltd. All rights reserved. | Corporate Office, Gurugram.</p>
+        <div class="footer__bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE ONLY STICKY ACTION BAR -->
+  <div class="sticky-bar">
+    <a href="tel:+911244000000" class="sticky-bar__item">
+      <span>📞 Call Now</span>
+    </a>
+    <a href="https://wa.me/911244000000" target="_blank" class="sticky-bar__item" style="color: #25D366;">
+      <span>💬 WhatsApp</span>
+    </a>
+    <a href="contact.html" class="sticky-bar__item">
+      <span>✉ Get Quote</span>
+    </a>
+  </div>
+
+  <!-- PROJECT DETAIL DIALOG MODAL -->
+  <div class="modal" id="projectModal">
+    <div class="modal-overlay"></div>
+    <div class="modal-container">
+      <button class="modal-close" aria-label="Close Modal">&times;</button>
+      <div class="modal-content">
+        <div class="modal-media">
+          <img src="" alt="" />
+        </div>
+        <div class="modal-details">
+          <span class="cat"></span>
+          <h3></h3>
+          <p></p>
+          
+          <div class="modal-meta-grid">
+            <div class="modal-meta-item">
+              <strong>Location</strong>
+              <span id="metaLocation"></span>
+            </div>
+            <div class="modal-meta-item">
+              <strong>Scale</strong>
+              <span id="metaScale"></span>
+            </div>
+            <div class="modal-meta-item">
+              <strong>Completion Year</strong>
+              <span id="metaYear"></span>
+            </div>
+            <div class="modal-meta-item">
+              <strong>Client Partner</strong>
+              <span id="metaClient"></span>
+            </div>
+          </div>
+          <a href="contact.html" class="btn btn--primary btn-full">Inquire About Services</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/forms.js"></script>
+  <script src="js/products.js"></script>
+  
+  <script>
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      const isActive = item.classList.contains('active');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+      if (!isActive) item.classList.add('active');
+    }
+
+    /* Before/After Progress slider input change width listener */
+    const sliderInput = document.getElementById('sliderInput');
+    const afterImg = document.getElementById('afterImg');
+    
+    if (sliderInput && afterImg) {
+      sliderInput.addEventListener('input', (e) => {
+        const val = e.target.value;
+        afterImg.style.width = `${val}%`;
+      });
+    }
+  </script>
+</body>
+</html>

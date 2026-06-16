@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Catalog — Scaffolding, Shuttering & Construction Supplies</title>
+  <meta name="description" content="Browse our catalog of 30+ construction products: Cup-lock scaffolding, concrete shuttering props, advanced concrete admixtures, membranes, and tie rods." />
+  
+  <!-- CSS Stylesheets -->
+  <link rel="icon" href="images/logo.png" type="image/png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  
+  <!-- Fonts -->
+</head>
+<body class="bg-carbon">
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="Ahuja Infracore Logo" />
+      </a>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="products.html" class="active">Products</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="contact.html" class="nav-cta">Get Quote</a></li>
+        </ul>
+      </nav>
+      <button class="burger" id="burger" aria-label="Toggle Navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <div class="mobile-nav" id="mobileNav">
+    <button class="mobile-nav__close" id="mobileNavClose" aria-label="Close Navigation">
+      <span></span>
+      <span></span>
+    </button>
+    <div class="mobile-nav__logo">
+      <img src="images/logo.png" alt="Ahuja Infracore" />
+    </div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="resources.html">Resources</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="mobile-nav__cta">
+      <a href="contact.html" class="btn btn--primary btn-shine-effect">Get Quote</a>
+    </div>
+    <div class="mobile-nav__divider"></div>
+    <p class="mobile-nav__tagline">Built on Trust · Est. 2001</p>
+  </div>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="section flex-center" style="min-height: 60vh; overflow: hidden; position: relative; padding-top: 140px;">
+      <div style="position: absolute; inset: 0; z-index: -1;">
+        <div style="position: absolute; inset: 0; background: rgba(10, 10, 10, 0.85); z-index: 1;"></div>
+        <img src="images/industrial.jpg" alt="Industrial Storage Backdrop" style="width: 100%; height: 100%; object-fit: cover;" />
+      </div>
+      <div class="container text-center" style="position: relative; z-index: 2;">
+        <span class="section-label reveal">Our Catalog</span>
+        <h1 class="section-title reveal">Heavy Assets & Supplies</h1>
+        <p class="section-desc" style="margin: 0 auto;">Explore our inventory of 30+ scaffolding configurations, formwork accessories, waterproofing systems, and chemicals.</p>
+      </div>
+    </section>
+
+    <!-- PRODUCT CATALOG & FILTERABLE GRID -->
+    <section class="section">
+      <div class="container">
+        
+        <!-- Category Filter Tabs -->
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-filter="all">All Products</button>
+          <button class="filter-tab" data-filter="scaffolding">Scaffolding Systems</button>
+          <button class="filter-tab" data-filter="shuttering">Shuttering formwork</button>
+          <button class="filter-tab" data-filter="chemicals">Construction Chemicals</button>
+          <button class="filter-tab" data-filter="waterproofing">Waterproofing</button>
+          <button class="filter-tab" data-filter="accessories">Accessories & Spacers</button>
+          <button class="filter-tab" data-filter="trading">Machinery trading</button>
+        </div>
+
+        <!-- Product Grid (30 Cards) -->
+        <div class="product-grid" id="productGrid">
+          
+          <!-- Scaffolding (5 items) -->
+          <div class="card product-card reveal" data-category="scaffolding">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80" alt="Standard Cup-Lock Vertical" />
+            </div>
+            <span class="product-card__cat">Scaffolding</span>
+            <h3>Standard Cup-Lock Vertical</h3>
+            <p>High load-bearing interlocking upright standards constructed in robust galvanized steel pipes.</p>
+            <ul class="product-card__specs">
+              <li>Dimensions: <span>OD 48.3mm x 3.2mm</span></li>
+              <li>Capacity: <span>Up to 60kN Load Cap</span></li>
+              <li>Coating: <span>Hot Dip Galvanized</span></li>
+            </ul>
+            <div class="product-card__actions">
+              <a href="documents/brochure.pdf" download class="btn btn--secondary">Brochure</a>
+              <a href="contact.html" class="btn btn--primary">Enquire</a>
+            </div>
+          </div>
+
+          <div class="card product-card reveal" data-category="scaffolding">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80" alt="Cup-Lock Ledgers" />
+            </div>
+            <span class="product-card__cat">Scaffolding</span>
+            <h3>Cup-Lock Ledgers (Horizontals)</h3>
+            <p>Robust scaffolding horizontal tubes with cup-lock nodes designed for strict vertical alignment locking.</p>
+            <ul class="product-card__specs">
+              <li>Dimensions: <span>OD 48.3mm x 3.0mm</span></li>
+              <li>Standard: <span>EN 12811 Compliant</span></li>
+              <li>Coating: <span>Galvanized Finish</span></li>
+            </ul>
+            <div class="product-card__actions">
+              <a href="documents/brochure.pdf" download class="btn btn--secondary">Brochure</a>
+              <a href="contact.html" class="btn btn--primary">Enquire</a>
+            </div>
+          </div>
+
+          <div class="card product-card reveal" data-category="scaffolding">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" alt="Heavy Duty Base Jack" />
+            </div>
+            <span class="product-card__cat">Scaffolding</span>
+            <h3>Heavy Duty Base Jack</h3>
+            <p>Solid threaded screw jacks supporting vertical standard height leveling adjustments on uneven soils.</p>
+            <ul class="product-card__specs">
+              <li>Diameter: <span>38mm Solid Screw</span></li>
+              <li>Adjustment: <span>Range 450mm</span></li>
+              <li>Material: <span>High Strength Steel</span></li>
+            </ul>
+            <div class="product-card__actions">
+              <a href="documents/brochure.pdf" download class="btn btn--secondary">Brochure</a>
+              <a href="contact.html" class="btn btn--primary">Enquire</a>
+            </div>
+          </div>
+
+          <div class="card product-card reveal" data-category="scaffolding">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&w=800&q=80" alt="Scaffolding Metal Boards" />
+            </div>
+            <span class="product-card__cat">Scaffolding</span>
+            <h3>Scaffolding Metal Boards</h3>
+            <p>Heavy-duty structural walk boards with non-slip surfaces and side safety locks.</p>
+            <ul class="product-card__specs">
+              <li>Width: <span>225mm / 238mm</span></li>
+              <li>Lengths: <span>1.0m to 4.0m range</span></li>
+              <li>Safety: <span>Slip Resistant Embossed</span></li>
+            </ul>
+            <div class="product-card__actions">
+              <a href="documents/brochure.pdf" download class="btn btn--secondary">Brochure</a>
+              <a href="contact.html" class="btn btn--primary">Enquire</a>
+            </div>
+          </div>
+
+          <div class="card product-card reveal" data-category="scaffolding">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="Heavy-Duty Double Couplers" />
+            </div>
+            <span class="product-card__cat">Scaffolding</span>
+            <h3>Heavy-Duty Double Couplers</h3>
+            <p>Drop forged right angle couplers designed to lock scaffold tubes at 90-degree intersections.</p>
+            <ul class="product-card__specs">
+              <li>Type: <span>90-degree Right Angle</span></li>
+              <li>Slip Load: <span>6.25kN Slip Limit</span></li>
+              <li>Standard: <span>EN 74 / BS 1139</span></li>
+            </ul>
+            <div class="product-card__actions">
+              <a href="documents/brochure.pdf" download class="btn btn--secondary">Brochure</a>
+              <a href="contact.html" class="btn btn--primary">Enquire</a>
+            </div>
+          </div>
+
+          <!-- Shuttering (5 items) -->
+          <div class="card product-card reveal" data-category="shuttering">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&w=800&q=80" alt="MS Shuttering Plates" />
+            </div>
+            <span class="product-card__cat">Shuttering</span>
+            <h3>MS Mivan-compatible Shuttering Plates</h3>
+            <p>High-strength carbon steel formwork sheets designed for smooth monolithic concrete pours.</p>
+            <ul class="product-card__specs">
+              <li>Thickness: <span>Heavy-Duty Steel Sheet</span></li>
+              <li>Sizes: <span>Standard panel sizes</span></li>
+              <li>Lifespan: <span>High pouring cycles</span></li>
+            </ul>
+            <div class="product-card__actions">
+              <a href="documents/brochure.pdf" download class="btn btn--secondary">Brochure</a>
+              <a href="contact.html" class="btn btn--primary">Enquire</a>
+            </div>
+          </div>
+
+          <div class="card product-card reveal" data-category="shuttering">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1605810230434-7631ac76ec81?auto=format&fit=crop&w=800&q=80" alt="Telescopic Props" />
+            </div>
+            <span class="product-card__cat">Shuttering</span>
+            <h3>Heavy-Duty Telescopic Props</h3>
+            <p>Outer-inner steel tube prop columns with safety pins supporting horizontal formworks.</p>
+            <ul class="product-card__specs">
+              <li>Adjustment: <span>2.0m to 4.8m range</span></li>
+              <li>Inner Pipe: <span>48.3mm OD sleeve</span></li>
+              <li>Standard: <span>EN 1065 Class C</span></li>
+            </ul>
+            <div class="product-card__actions">
+              <a href="documents/brochure.pdf" download class="btn btn--secondary">Brochure</a>
+              <a href="contact.html" class="btn btn--primary">Enquire</a>
+            </div>
+          </div>
+
+          <div class="card product-card reveal" data-category="shuttering">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80" alt="Shuttering H-Beams" />
+            </div>
+            <span class="product-card__cat">Shuttering</span>
+            <h3>MS Shuttering H-Beams</h3>
+            <p>High load capacity beams acting as secondary structural support members under panels.</p>
+            <ul class="product-card__specs">
+              <li>Web Width: <span>High Load Web design</span></li>
+              <li>Lengths: <span>Custom lengths available</span></li>
+              <li>Standard: <span>EN 13377 Approved</span></li>
+            </ul>
+            <div class="product-card__actions">
+              <a href="documents/brochure.pdf" download class="btn btn--secondary">Brochure</a>
+              <a href="contact.html" class="btn btn--primary">Enquire</a>
+            </div>
+          </div>
+
+          <div class="card product-card reveal" data-category="shuttering">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" alt="Adjustable Column Plates" />
+            </div>
+            <span class="product-card__cat">Shuttering</span>
+            <h3>Adjustable Column Plates</h3>
+            <p>Steel formwork wraps used to build square or rectangular concrete columns with sharp corners.</p>
+            <ul class="product-card__specs">
+              <li>Col Width: <span>200mm to 600mm range</span></li>
+              <li>Frame: <span>Reinforced Steel angle</span></li>
+              <li>Standard: <span>BS 5975 compliant</span></li>
+            </ul>
+            <div class="product-card__actions">
+              <a href="documents/brochure.pdf" download class="btn btn--secondary">Brochure</a>
+              <a href="contact.html" class="btn btn--primary">Enquire</a>
+            </div>
+          </div>
+
+          <div class="card product-card reveal" data-category="shuttering">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="Adjustable U-Head Jacks" />
+            </div>
+            <span class="product-card__cat">Shuttering</span>
+            <h3>Adjustable U-Head Jacks</h3>
+            <p>Threaded screw jack heads used to support H-beams and runners under floor formworks.</p>
+            <ul class="product-card__specs">
+              <li>Diameter: <span>38mm Solid screw thread</span></li>
+              <li>Adjustment: <span>350mm height limits</span></li>
+              <li>Standard: <span>BS 4360 structural</span></li>
+            </ul>
+            <div class="product-card__actions">
+              <a href="documents/brochure.pdf" download class="btn btn--secondary">Brochure</a>
+              <a href="contact.html" class="btn btn--primary">Enquire</a>
+            </div>
+          </div>
+
+          <!-- Chemicals (5 items) -->
+          <div class="card product-card reveal" data-category="chemicals">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1605810230434-7631ac76ec81?auto=format&fit=crop&w=800&q=80" alt="High-Range Plasticizer Admixture" />
+            </div>
+            <span class="product-card__cat">Chemicals</span>
+            <h3>High-Range Plasticizer Admixture</h3>
+            <p>Concentrated liquid admixture improving concrete slump flow and compression strengths.</p>
+            <ul class="product-card__specs">
+              <li>Type: <span>Superplasticizer liquid</span></li>
+              <li>Water Red: <span>Reduces water up to 30%</span></li>
+              <li>Standard: <span>ASTM C494 Type F / IS 9103</span></li>
+            </ul>
+            <div class="product-card__actions">
+              <a href="documents/brochure.pdf" download class="btn btn--secondary">Brochure</a>
+              <a href="contact.html" class="btn btn--primary">Enquire</a>
+            </div>
+          </div>
+
+          <div class="card product-card reveal" data-category="chemicals">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80" alt="Acrylic Curing Compound" />
+            </div>
+            <span class="product-card__cat">Chemicals</span>
+            <h3>Acrylic Curing Compound</h3>
+            <p>Water-based curing membrane sprayed over green concrete to lock in moisture.</p>
+            <ul class="product-card__specs">
+              <li>Base: <span>Water-based acrylic coat</span></li>
+              <li>Application: <span>Sprayer / roller applied</span></li>
+              <li>Standard: <span>ASTM C309 Class A</span></li>
+            </ul>
+            <div class="product-card__actions">
+              <a href="documents/brochure.pdf" download class="btn btn--secondary">Brochure</a>
+              <a href="contact.html" class="btn btn--primary">Enquire</a>
+            </div>
+          </div>
+
+          <div class="card product-card reveal" data-category="chemicals">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80" alt="Micro-Concrete Repair Grout" />
+            </div>
+            <span class="product-card__cat">Chemicals</span>
+            <h3>Micro-Concrete Repair Grout</h3>
+            <p>Non-shrink structural grout formulated for concrete repair applications.</p>
+            <ul class="product-card__specs">
+              <li>Strength: <span>High strength 70 N/mm²</span></li>
+              <li>Type: <span>Pourable non-shrink mix</span></li>
+              <li>Standard: <span>EN 1504-3 Class R4</span></li>
+            </ul>
+            <div class="product-card__actions">
+              <a href="documents/brochure.pdf" download class="btn btn--secondary">Brochure</a>
+              <a href="contact.html" class="btn btn--primary">Enquire</a>
+            </div>
+          </div>
+
+          <div class="card product-card reveal" data-category="chemicals">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&w=800&q=80" alt="Epoxy Concrete Bonding Agent" />
+            </div>
+            <span class="product-card__cat">Chemicals</span>
+            <h3>Epoxy Concrete Bonding Agent</h3>
+            <p>Two-component structural epoxy used to bond fresh concrete mix onto existing slabs.</p>
+            <ul class="product-card__specs">
+              <li>Bond Strength: <span>Tensile bond 14 N/mm²</span></li>
+              <li>Properties: <span>Moisture insensitive</span></li>
+              <li>Standard: <span>ASTM C881 Type II</span></li>
+            </ul>
+            <div class="product-card__actions">
+              <a href="documents/brochure.pdf" download class="btn btn--secondary">Brochure</a>
+              <a href="contact.html" class="btn btn--primary">Enquire</a>
+            </div>
+          </div>
+
+          <div class="card product-card reveal" data-category="chemicals">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" alt="Plate Release Oil" />
+            </div>
+            <span class="product-card__cat">Chemicals</span>
+            <h3>Plate Release Agent (Oil-based)</h3>
+            <p>Concentrated release agent sprayed over steel plates to ensure smooth formwork release.</p>
+            <ul class="product-card__specs">
+              <li>Base: <span>Chemical release oil</span></li>
+              <li>Cleanliness: <span>Leaves concrete clean</span></li>
+              <li>Environment: <span>ISO 14001 compliant</span></li>
+            </ul>
+            <div class="product-card__actions">
+              <a href="documents/brochure.pdf" download class="btn btn--secondary">Brochure</a>
+              <a href="contact.html" class="btn btn--primary">Enquire</a>
+            </div>
+          </div>
+
+          <!-- Waterproofing (5 items) -->
+          <div class="card product-card reveal" data-category="waterproofing">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80" alt="APP Modified Membranes" />
+            </div>
+            <span class="product-card__cat">Waterproofing</span>
+            <h3>APP Modified Bituminous Membranes</h3>
+            <p>Torch-applied modified waterproofing rolls reinforced in heavy non-woven polyester.</p>
+            <ul class="product-card__specs">
+              <li>Thickness: <span>3mm / 4mm rolls</span></li>
+              <li>Properties: <span>High tensile polyester</span></li>
+              <li>Standard: <span>EN 13707 / IS 16532</span></li>
+            </ul>
+            <div class="product-card__actions">
+              <a href="documents/brochure.pdf" download class="btn btn--secondary">Brochure</a>
+              <a href="contact.html" class="btn btn--primary">Enquire</a>
+            </div>
+          </div>
+
+          <div class="card product-card reveal" data-category="waterproofing">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80" alt="Polyurethane Roof Coating" />
+            </div>
+            <span class="product-card__cat">Waterproofing</span>
+            <h3>Polyurethane Elastomeric Roof Coating</h3>
+            <p>Seamless elastomeric PU liquid coating applied on exposed roofs to build rain barriers.</p>
+            <ul class="product-card__specs">
+              <li>Elongation: <span>Elongation > 500%</span></li>
+              <li>Curing: <span>Liquid PU membrane</span></li>
+              <li>Standard: <span>ASTM C836 / ASTM D412</span></li>
+            </ul>
+            <div class="product-card__actions">
+              <a href="documents/brochure.pdf" download class="btn btn--secondary">Brochure</a>
+              <a href="contact.html" class="btn btn--primary">Enquire</a>
+            </div>
+          </div>
+
+          <div class="card product-card reveal" data-category="waterproofing">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&w=800&q=80" alt="Crystalline Waterproofing" />
+            </div>
+            <span class="product-card__cat">Waterproofing</span>
+            <h3>Crystalline Waterproofing Compound</h3>
+            <p>Penetrating powder compound reacting inside concrete pores to resist hydrostatic pressure.</p>
+            <ul class="product-card__specs">
+              <li>Coverage: <span>Deep penetration slurry</span></li>
+              <li>Mechanism: <span>Pore-blocking crystals</span></li>
+              <li>Standard: <span>EN 1504-2 / NSF 61</span></li>
+            </ul>
+            <div class="product-card__actions">
+              <a href="documents/brochure.pdf" download class="btn btn--secondary">Brochure</a>
+              <a href="contact.html" class="btn btn--primary">Enquire</a>
+            </div>
+          </div>
+
+          <div class="card product-card reveal" data-category="waterproofing">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="Self-Adhesive Joint Tape" />
+            </div>
+            <span class="product-card__cat">Waterproofing</span>
+            <h3>Self-Adhesive Waterproofing Tape</h3>
+            <p>Butyl-rubber backing tape used to seal expansion joints, flashing lines, and pipe entries.</p>
+            <ul class="product-card__specs">
+              <li>Backing: <span>Butyl-rubber backing</span></li>
+              <li>Widths: <span>Various joint widths</span></li>
+              <li>Standard: <span>ISO 9001 Compliant</span></li>
+            </ul>
+            <div class="product-card__actions">
+              <a href="documents/brochure.pdf" download class="btn btn--secondary">Brochure</a>
+              <a href="contact.html" class="btn btn--primary">Enquire</a>
+            </div>
+          </div>
+
+          <div class="card product-card reveal" data-category="waterproofing">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1605810230434-7631ac76ec81?auto=format&fit=crop&w=800&q=80" alt="Acrylic Cementitious Slurry" />
+            </div>
+            <span class="product-card__cat">Waterproofing</span>
+            <h3>Acrylic Polymer Cementitious Slurry</h3>
+            <p>Two-component modified cementitious slurry for waterproofing bathrooms, kitchens, and tanks.</p>
+            <ul class="product-card__specs">
+              <li>Mix: <span>Polymer modified cement</span></li>
+              <li>Elastomeric: <span>Flexible slurry membrane</span></li>
+              <li>Standard: <span>IS 2645 / BS 1881</span></li>
+            </ul>
+            <div class="product-card__actions">
+              <a href="documents/brochure.pdf" download class="btn btn--secondary">Brochure</a>
+              <a href="contact.html" class="btn btn--primary">Enquire</a>
+            </div>
+          </div>
+
+          <!-- Accessories (5 items) -->
+          <div class="card product-card reveal" data-category="accessories">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="Shuttering Tie Rods" />
+            </div>
+            <span class="product-card__cat">Accessories</span>
+            <h3>High-Tensile Shuttering Tie Rods</h3>
+            <p>High-tensile carbon steel threaded bars clamping formwork plates together during pours.</p>
+            <ul class="product-card__specs">
+              <li>Diameter: <span>OD 15mm / 17mm</span></li>
+              <li>Breaking Load: <span>Tensile break > 140kN</span></li>
+              <li>Standard: <span>DIN 18216 / EN 10204</span></li>
+            </ul>
+            <div class="product-card__actions">
+              <a href="documents/brochure.pdf" download class="btn btn--secondary">Brochure</a>
+              <a href="contact.html" class="btn btn--primary">Enquire</a>
+            </div>
+          </div>
+
+          <div class="card product-card reveal" data-category="accessories">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" alt="Wing Anchor Nuts" />
+            </div>
+            <span class="product-card__cat">Accessories</span>
+            <h3>Forged Wing Anchor Nuts</h3>
+            <p>Forged iron wing nuts tightening anchor bars against walers and plates.</p>
+            <ul class="product-card__specs">
+              <li>Sizes: <span>Matches 15/17mm bars</span></li>
+              <li>Finishing: <span>Zinc Plated / Galvanized</span></li>
+              <li>Standard: <span>DIN 18216 compliant</span></li>
+            </ul>
+            <div class="product-card__actions">
+              <a href="documents/brochure.pdf" download class="btn btn--secondary">Brochure</a>
+              <a href="contact.html" class="btn btn--primary">Enquire</a>
+            </div>
+          </div>
+
+          <div class="card product-card reveal" data-category="accessories">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&w=800&q=80" alt="Water Barrier Couplers" />
+            </div>
+            <span class="product-card__cat">Accessories</span>
+            <h3>Heavy-Duty Water Barrier Couplers</h3>
+            <p>Ductile iron couplers with center water stops to prevent fluid leaks through rod entries.</p>
+            <ul class="product-card__specs">
+              <li>Type: <span>Ductile casted stop</span></li>
+              <li>Thread: <span>Internal 15/17mm matches</span></li>
+              <li>Standard: <span>DIN 18216 safety</span></li>
+            </ul>
+            <div class="product-card__actions">
+              <a href="documents/brochure.pdf" download class="btn btn--secondary">Brochure</a>
+              <a href="contact.html" class="btn btn--primary">Enquire</a>
+            </div>
+          </div>
+
+          <div class="card product-card reveal" data-category="accessories">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80" alt="Concrete Cover Blocks" />
+            </div>
+            <span class="product-card__cat">Accessories</span>
+            <h3>Concrete Cover Blocks (PVC/Concrete)</h3>
+            <p>Heavy spacer blocks placed under reinforcement cages to maintain precise concrete cover depths.</p>
+            <ul class="product-card__specs">
+              <li>Dimensions: <span>Cover range 20mm-75mm</span></li>
+              <li>Sustains: <span>Supports heavy rebar loads</span></li>
+              <li>Standard: <span>BS 7973-1 Spacer</span></li>
+            </ul>
+            <div class="product-card__actions">
+              <a href="documents/brochure.pdf" download class="btn btn--secondary">Brochure</a>
+              <a href="contact.html" class="btn btn--primary">Enquire</a>
+            </div>
+          </div>
+
+          <div class="card product-card reveal" data-category="accessories">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1605810230434-7631ac76ec81?auto=format&fit=crop&w=800&q=80" alt="Glass Fiber Mesh" />
+            </div>
+            <span class="product-card__cat">Accessories</span>
+            <h3>High-Strength Glass Fiber Mesh</h3>
+            <p>Alkali-resistant woven fiber meshes reinforcing plaster surfaces to prevent cracking.</p>
+            <ul class="product-card__specs">
+              <li>Weight: <span>Weight 145g / 160g rolls</span></li>
+              <li>Woven: <span>4mm x 4mm mesh size</span></li>
+              <li>Standard: <span>ETAG 004 Compliant</span></li>
+            </ul>
+            <div class="product-card__actions">
+              <a href="documents/brochure.pdf" download class="btn btn--secondary">Brochure</a>
+              <a href="contact.html" class="btn btn--primary">Enquire</a>
+            </div>
+          </div>
+
+          <!-- Trading (5 items) -->
+          <div class="card product-card reveal" data-category="trading">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1579684389782-64d84b5e901a?auto=format&fit=crop&w=800&q=80" alt="Bar Bending Machine" />
+            </div>
+            <span class="product-card__cat">Trading</span>
+            <h3>Bar Bending & Cutting Machine</h3>
+            <p>Automated electric rebar bending and shearing machines for steel yard layouts.</p>
+            <ul class="product-card__specs">
+              <li>Capacity: <span>Bends rebar up to 42mm</span></li>
+              <li>Motor: <span>Electric motor 4.0kW</span></li>
+              <li>Standard: <span>CE Certified / ISO 9001</span></li>
+            </ul>
+            <div class="product-card__actions">
+              <a href="documents/brochure.pdf" download class="btn btn--secondary">Brochure</a>
+              <a href="contact.html" class="btn btn--primary">Enquire</a>
+            </div>
+          </div>
+
+          <div class="card product-card reveal" data-category="trading">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80" alt="High-Frequency Vibrator" />
+            </div>
+            <span class="product-card__cat">Trading</span>
+            <h3>High-Frequency Concrete Vibrator</h3>
+            <p>Electric needle vibrators expelling trapped air bubbles from freshly poured concrete.</p>
+            <ul class="product-card__specs">
+              <li>Power: <span>Motor power 2.2kW</span></li>
+              <li>Needle: <span>Needle dia 35mm / 45mm</span></li>
+              <li>Shaft: <span>Flexible shaft 4m to 6m</span></li>
+            </ul>
+            <div class="product-card__actions">
+              <a href="documents/brochure.pdf" download class="btn btn--secondary">Brochure</a>
+              <a href="contact.html" class="btn btn--primary">Enquire</a>
+            </div>
+          </div>
+
+          <div class="card product-card reveal" data-category="trading">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" alt="Concrete Mixer Machine" />
+            </div>
+            <span class="product-card__cat">Trading</span>
+            <h3>Heavy-Duty Concrete Mixer Machine</h3>
+            <p>Robust rotating concrete mixing drums with diesel or electric motors on wheels.</p>
+            <ul class="product-card__specs">
+              <li>Drum Size: <span>Drum Capacity 10/7 CFT</span></li>
+              <li>Engine: <span>Diesel / Electric engine</span></li>
+              <li>Standard: <span>IS 1791 mixer compliant</span></li>
+            </ul>
+            <div class="product-card__actions">
+              <a href="documents/brochure.pdf" download class="btn btn--secondary">Brochure</a>
+              <a href="contact.html" class="btn btn--primary">Enquire</a>
+            </div>
+          </div>
+
+          <div class="card product-card reveal" data-category="trading">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80" alt="Double Drum Roller" />
+            </div>
+            <span class="product-card__cat">Trading</span>
+            <h3>Walk-Behind Double Drum Roller</h3>
+            <p>Compact vibratory soil compactors with water-cooled diesel engines for sub-base works.</p>
+            <ul class="product-card__specs">
+              <li>Weight: <span>Operating weight 750kg</span></li>
+              <li>Force: <span>Centrifugal force 20kN</span></li>
+              <li>Standard: <span>CE / EPA Approved roller</span></li>
+            </ul>
+            <div class="product-card__actions">
+              <a href="documents/brochure.pdf" download class="btn btn--secondary">Brochure</a>
+              <a href="contact.html" class="btn btn--primary">Enquire</a>
+            </div>
+          </div>
+
+          <div class="card product-card reveal" data-category="trading">
+            <div class="product-card__image">
+              <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="Rebar Thread Rolling Machine" />
+            </div>
+            <span class="product-card__cat">Trading</span>
+            <h3>Rebar Thread Rolling Machine</h3>
+            <p>High-efficiency automatic machines rolling structural threads on solid rebar rods.</p>
+            <ul class="product-card__specs">
+              <li>Capacity: <span>Rolls thread 16mm to 40mm</span></li>
+              <li>Spindle: <span>Speed 48-62 RPM range</span></li>
+              <li>Standard: <span>ISO 9001 / TUV standard</span></li>
+            </ul>
+            <div class="product-card__actions">
+              <a href="documents/brochure.pdf" download class="btn btn--secondary">Brochure</a>
+              <a href="contact.html" class="btn btn--primary">Enquire</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT COMPARISON SECTION -->
+    <section class="comparison-section" id="compare">
+      <div class="container">
+        <div class="text-center" style="margin-bottom: 48px;">
+          <span class="section-label">Spec Comparison</span>
+          <h2 class="section-title">Product Comparison</h2>
+          <p style="color:var(--steel); margin-bottom: 30px;">Select two catalog products below to compare detailed specifications and structural test standard certifications.</p>
+          
+          <div class="flex-center" style="gap:20px; flex-wrap:wrap; margin-bottom: 40px;">
+            <div class="form-group" style="margin-bottom:0; text-align:left; width: 300px;">
+              <label for="compareSelect1">Product A</label>
+              <select id="compareSelect1" class="form-control" style="background:var(--black); border-color:var(--gold);"></select>
+            </div>
+            <div style="font-size:1.5rem; color:var(--gold); margin-top:20px;">VS</div>
+            <div class="form-group" style="margin-bottom:0; text-align:left; width: 300px;">
+              <label for="compareSelect2">Product B</label>
+              <select id="compareSelect2" class="form-control" style="background:var(--black); border-color:var(--gold);"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="comparison-wrapper">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th class="feature-col">Specification</th>
+                <th id="comp1_name" style="width: 37.5%; color: var(--gold2);">Product A</th>
+                <th id="comp2_name" style="width: 37.5%; color: var(--gold2);">Product B</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="feature-col">Category</td>
+                <td id="comp1_cat">SCAFFOLDING</td>
+                <td id="comp2_cat">SHUTTERING</td>
+              </tr>
+              <tr>
+                <td class="feature-col">Primary Dimension</td>
+                <td id="comp1_spec1">OD 48.3mm x 3.2mm</td>
+                <td id="comp2_spec1">Heavy-Duty Steel Sheet</td>
+              </tr>
+              <tr>
+                <td class="feature-col">Load rating / Detail</td>
+                <td id="comp1_spec2">Up to 60kN Load Cap</td>
+                <td id="comp2_spec2">Standard panel sizes</td>
+              </tr>
+              <tr>
+                <td class="feature-col">Material coating</td>
+                <td id="comp1_spec3">Hot Dip Galvanized</td>
+                <td id="comp2_spec3">High pouring cycles</td>
+              </tr>
+              <tr>
+                <td class="feature-col">Certifications</td>
+                <td id="comp1_cert">EN 12810 / BS 1139</td>
+                <td id="comp2_cert">ISO 9001 / EN 10025</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="text-center" style="margin-bottom: 40px;">
+          <span class="section-label">FAQ</span>
+          <h2 class="section-title">Products FAQ</h2>
+        </div>
+        
+        <div class="faq-accordion" style="max-width: 800px; margin: 0 auto;">
+          <div class="faq-item">
+            <button class="faq-trigger" onclick="toggleFaq(this)">
+              <span>What is the standard length of scaffolding pipes?</span>
+              <div class="faq-icon"></div>
+            </button>
+            <div class="faq-content">
+              <p>Standard cup-lock verticals and tubes are leased in standard lengths of 1.0m, 1.5m, 2.0m, 2.5m, and 3.0m. Custom cuts can be provided for large-volume leases.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-trigger" onclick="toggleFaq(this)">
+              <span>Can we buy construction chemicals directly?</span>
+              <div class="faq-icon"></div>
+            </button>
+            <div class="faq-content">
+              <p>Yes, all construction chemicals (superplasticizers, curing compounds, repair grouts, release oils, and PU membranes) are available for direct purchase in 20L buckets or 200L drums from our Gurugram yard.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA BAND -->
+    <section class="section" style="padding: 80px 0; background: rgba(8,8,8,0.55); text-align: center;">
+      <div class="container">
+        <h2 style="font-size: 2rem; margin-bottom: 16px;">Require Custom Dimensions or Large Leases?</h2>
+        <p style="color: var(--steel); max-width: 600px; margin: 0 auto 36px;">Talk to our yard managers to verify stock availability, schedule shipping, or download brochures.</p>
+        <div class="flex-center" style="gap: 20px; flex-wrap: wrap;">
+          <a href="contact.html" class="btn btn--primary btn-shine-effect">Submit Stock Query</a>
+          <a href="documents/brochure.pdf" download class="btn btn--secondary">Download Entire Catalog (PDF)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <img src="images/logo.png" alt="Ahuja Infracore Logo" class="footer__logo" />
+          <p>Complete construction scaffolding, shuttering formwork, chemicals, and hardware solutions under one roof.</p>
+          <div class="footer__socials">
+            <a href="#" aria-label="LinkedIn">in</a>
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+        <div class="footer__col">
+          <h4>Pillars</h4>
+          <ul>
+            <li><a href="service-scaffolding.html">Scaffolding Leasing</a></li>
+            <li><a href="service-shuttering.html">Shuttering Leasing</a></li>
+            <li><a href="service-chemicals.html">Construction Chemicals</a></li>
+            <li><a href="service-waterproofing.html">Waterproofing</a></li>
+            <li><a href="service-accessories.html">Accessories</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="projects.html">Projects Showcase</a></li>
+            <li><a href="products.html">Product Catalog</a></li>
+            <li><a href="resources.html">Resources</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Address</h4>
+          <p style="font-size: 0.85rem; line-height: 1.6; color: var(--steel); opacity: 0.7;">
+            1/5 Milestone Lane 2 Pace City 1,<br />
+            Khandsa Industrial Area,<br />
+            Gurugram (Haryana) — 122004
+          </p>
+          <p style="font-size: 0.85rem; margin-top: 10px; color: var(--gold);">
+            projects@ahujainfracore.com
+          </p>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2026 Ahuja Infracore Pvt. Ltd. All rights reserved. | Corporate Office, Gurugram.</p>
+        <div class="footer__bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE ONLY STICKY ACTION BAR -->
+  <div class="sticky-bar">
+    <a href="tel:+911244000000" class="sticky-bar__item">
+      <span>📞 Call Now</span>
+    </a>
+    <a href="https://wa.me/911244000000" target="_blank" class="sticky-bar__item" style="color: #25D366;">
+      <span>💬 WhatsApp</span>
+    </a>
+    <a href="contact.html" class="sticky-bar__item">
+      <span>✉ Get Quote</span>
+    </a>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/forms.js"></script>
+  <script src="js/products.js"></script>
+  
+  <script>
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      const isActive = item.classList.contains('active');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+      if (!isActive) item.classList.add('active');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,562 @@
+@font-face {
+  font-family: 'Aero';
+  src: url('../fonts/Aero-Book.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Aero';
+  src: url('../fonts/Aero-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Aero';
+  src: url('../fonts/Aero-Heavy.otf') format('opentype');
+  font-weight: 800;
+  font-style: normal;
+}
+
+/* ---------- RESET & BASE ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Brand Colors */
+  --black: #0a0a0a;
+  --surface: #111111;
+  --card: #161616;
+  --gold: #c9a14a;
+  --gold2: #e0bb72;
+  --bronze: #7a5c1e;
+  --steel: #b8ccd8;
+  --cream: #f5f0e8;
+  --muted: #888888;
+  --border: rgba(201, 161, 74, 0.20);
+  --border-glow: rgba(201, 161, 74, 0.40);
+  
+  /* Fonts */
+  --ff-display: 'Aero', sans-serif;
+  --ff-body: 'Aero', sans-serif;
+  
+  /* Background Textures */
+  --carbon-fiber: url('../images/carbonfiber.jpg');
+  --carbon-tint: rgba(10, 10, 10, 0.82);
+  --metallic-gradient: linear-gradient(180deg, #161616 0%, #0c0c0c 100%);
+  
+  /* Transitions */
+  --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  background-color: var(--black);
+}
+
+body {
+  background-color: var(--black);
+  background-image: url('../images/carbonfiber.jpg');
+  background-repeat: repeat;
+  background-size: 300px;
+  background-attachment: fixed;
+  background-position: center center;
+  color: var(--steel);
+  font-family: var(--ff-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--black);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold2);
+}
+
+/* Selection */
+::selection {
+  background: var(--gold);
+  color: var(--black);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- LAYOUT & CONTAINERS ---------- */
+.container {
+  max-width: 1440px;
+  width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: 80px;
+  padding-left: 80px;
+}
+
+.content-wrap {
+  max-width: 1280px;
+  width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+/* Section Padding: Desktop (120px), Tablet (80px), Mobile (60px) handled in responsive.css */
+.section {
+  position: relative;
+  padding: 120px 0;
+  z-index: 1;
+}
+
+/* Background Systems */
+.bg-carbon {
+  background-image: var(--carbon-fiber);
+  background-repeat:repeat;
+  background-size: 45%;
+  background-attachment: fixed;
+  background-position: center center;
+  position: relative;
+}
+
+.bg-carbon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--carbon-tint);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* All sections must show carbon through their background */
+/* .section {
+  background: transparent !important;
+} */
+
+/* Override solid surface backgrounds to be semi-transparent over carbon */
+[style*="background: var(--surface)"],
+[style*="background:var(--surface)"] {
+  background: rgba(17, 17, 17, 0.25) !important;
+  /* backdrop-filter: blur(2px); */
+}
+
+.bg-metallic {
+  background: var(--metallic-gradient);
+  border: 1px solid var(--border);
+}
+
+/* ---- IMAGE BACKGROUND SECTIONS ---- */
+/* Each section that should show a full background image */
+.bg-img {
+  position: relative;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+.bg-img::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.78);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bg-img > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Specific section image backgrounds */
+#about-preview {
+  background-image: url('../images/about-main.jpg') !important;
+  background-size: cover !important;
+  background-position: center top !important;
+  background-attachment: fixed !important;
+}
+
+#why-choose {
+  background-image: url('../images/why-back.png') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-attachment: fixed !important;
+}
+
+#project-showcase {
+  background-image: url('../images/skyline.jpg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-attachment: fixed !important;
+}
+
+#coverage {
+  background-image: url('../images/roads.jpg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-attachment: fixed !important;
+}
+
+#testimonials {
+  background-image: url('../images/infracore.jpg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-attachment: fixed !important;
+}
+
+/* Dark overlay for all image-backed sections */
+#about-preview::before,
+#why-choose::before,
+#project-showcase::before,
+#coverage::before,
+#testimonials::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 8, 8, 0.80);
+  z-index: 0;
+  pointer-events: none;
+}
+
+#about-preview > .container,
+#why-choose > .container,
+#project-showcase > .container,
+#coverage > .container,
+#testimonials > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- TYPOGRAPHY PRIMITIVES ---------- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--ff-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--cream);
+  letter-spacing: 1px;
+  line-height: 1.2;
+}
+
+.section-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  position: relative;
+  padding-left: 15px;
+}
+
+.section-label::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  margin-bottom: 1.5rem;
+  color: var(--cream);
+}
+
+.section-title em {
+  font-style: normal;
+  color: var(--gold);
+}
+
+.section-desc {
+  font-size: 1.1rem;
+  color: var(--steel);
+  max-width: 700px;
+  margin-bottom: 3rem;
+  opacity: 0.85;
+}
+
+/* Utility classes */
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.gold-line {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  border: none;
+  margin: 40px 0;
+}
+
+/* ---- PAGE-SPECIFIC SECTION IMAGES ---- */
+/* About page */
+.about-story-section {
+  background-image: url('../images/about-b.jpg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-attachment: fixed !important;
+}
+
+/* Services page */
+.services-intro-section {
+  background-image: url('../images/commercial.jpg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-attachment: fixed !important;
+}
+
+/* Projects page */
+.projects-hero-section {
+  background-image: url('../images/cable-stay.jpg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-attachment: fixed !important;
+}
+
+/* Contact page */
+.contact-hero-section {
+  background-image: url('../images/contact-back.jpg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-attachment: fixed !important;
+}
+
+/* Card transparency adjustment for image sections */
+.section .card,
+.section [class*="card"] {
+  background: rgba(18, 18, 18, 0.85) !important;
+  backdrop-filter: blur(8px);
+}
+
+/* FAQ, pillars, and similar sections with solid colors */
+#pillars, #faq, #featured-products {
+  background: rgba(8, 8, 8, 0.50) !important;
+  backdrop-filter: blur(3px);
+}
+
+/* ---- GLOBAL OVERLAY FOR ALL IMAGE-BACKED SECTIONS ---- */
+/* Any section with inline background-image gets a dark overlay via pseudo */
+section[style*="background-image"]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 8, 8, 0.78);
+  z-index: 0;
+  pointer-events: none;
+}
+
+section[style*="background-image"] {
+  position: relative;
+}
+
+section[style*="background-image"] > .container,
+section[style*="background-image"] > div {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==============================
+   CARD UNIFORMITY & ALIGNMENT
+   ============================== */
+
+/* Uniform card grid layouts */
+.grid-3 .card,
+.grid-4 .card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Remove any counter/number styling variation */
+.card [style*="font-size: 2rem"] {
+  font-size: 1.5rem !important;
+}
+
+/* Project cards uniform height */
+#project-showcase .card {
+  height: 100%;
+}
+
+#project-showcase .grid-4 {
+  align-items: stretch;
+}
+
+/* Pillar cards alignment */
+#pillars .grid-3 .card {
+  display: flex;
+  flex-direction: column;
+  min-height: 240px;
+}
+
+#pillars .grid-3 .card a {
+  margin-top: auto;
+}
+
+/* Why Choose cards uniform */
+#why-choose .grid-4 .card {
+  display: flex;
+  flex-direction: column;
+  min-height: 180px;
+  padding: 28px !important;
+}
+
+/* ==============================
+   FULL-SCREEN SECTIONS (HOME)
+   ============================== */
+
+#about-preview,
+#pillars,
+#why-choose,
+#featured-products,
+#project-showcase,
+#coverage,
+#testimonials,
+#faq {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+#about-preview > .container,
+#pillars > .container,
+#why-choose > .container,
+#featured-products > .container,
+#project-showcase > .container,
+#coverage > .container,
+#testimonials > .container,
+#faq > .container {
+  width: 100%;
+}
+
+
+
+/* ==============================
+   INDIA MAP IMAGE OVERLAY
+   ============================== */
+
+.india-map-wrapper {
+  position: relative;
+}
+
+.india-map-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Invisible but clickable city pin hotspot */
+.map-city-pin {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  background: transparent;
+  transition: background 0.3s;
+  z-index: 5;
+}
+
+.map-city-pin:hover {
+  background: rgba(201, 161, 74, 0.15);
+  box-shadow: 0 0 0 6px rgba(201, 161, 74, 0.08);
+}
+
+/* Map tooltip positioning update for image map */
+.map-container .map-tooltip {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  top: auto;
+  z-index: 20;
+}
+
+/* ==============================
+   SMALLER CARDS
+   ============================== */
+
+/* Reduce base card padding */
+.card {
+  padding: 28px !important;
+}
+
+/* Pillar cards */
+#pillars .grid-3 .card {
+  min-height: 200px;
+  padding: 24px !important;
+}
+
+/* Why Choose smaller */
+#why-choose .grid-4 .card {
+  min-height: 150px;
+  padding: 22px !important;
+}
+
+/* Project cards image height */
+#project-showcase .card [style*="height: 180px"] {
+  height: 150px !important;
+}
+
+/* About preview inline cards */
+.grid-2 .card {
+  padding: 18px !important;
+}
+
+/* Reduce card border radius slightly for more compact feel */
+.card {
+  border-radius: 14px !important;
+}
+
+/* Reduce gap in grids to compact everything */
+.grid-3 { gap: 22px; }
+.grid-4 { gap: 18px; }

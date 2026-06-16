@@ -1,0 +1,161 @@
+/* ==========================================================================
+   AHUJA INFRACORE — responsive.css
+   ========================================================================== */
+
+/* ---------- CONTAINER & SECTION PADDING ---------- */
+@media (max-width: 1440px) {
+  .container {
+    padding-right: 48px;
+    padding-left: 48px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .section {
+    padding: 80px 0; /* Tablet section padding */
+  }
+  
+  .container {
+    padding-right: 32px;
+    padding-left: 32px;
+  }
+  
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 60px 0; /* Mobile section padding */
+  }
+  
+  .container {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  /* Core Layouts to Full Width Stack */
+  .grid-2, .grid-3, .grid-4, .product-grid, .footer__grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  /* Navigation adjustments */
+  .nav-menu {
+    display: none; /* Hide desktop nav menu */
+  }
+  
+  .burger {
+    display: flex; /* Show hamburger button */
+  }
+  
+  /* Sticky Action Bar for Mobile */
+  .sticky-bar {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--gold);
+    z-index: 998;
+  }
+  
+  .sticky-bar__item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--cream);
+    letter-spacing: 0.5px;
+    border-right: 1px solid rgba(201, 161, 74, 0.15);
+  }
+  
+  .sticky-bar__item:last-child {
+    border-right: none;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--bronze) 100%);
+    color: var(--black);
+  }
+  
+  .sticky-bar__item i {
+    font-size: 1.1rem;
+    margin-bottom: 2px;
+  }
+  
+  /* Offset body to avoid content overlaps with the action bar */
+  body {
+    padding-bottom: 60px;
+  }
+  
+  /* Project Modal Adjustments */
+  .modal-content {
+    grid-template-columns: 1fr;
+    max-height: 90vh;
+  }
+  
+  .modal-media {
+    height: 250px;
+    min-height: auto;
+  }
+  
+  .modal-details {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Text and details scale down */
+  .section-title {
+    font-size: 1.75rem;
+  }
+  
+  .hero-title {
+    font-size: 2.2rem;
+  }
+  
+  .btn {
+    padding: 14px 24px;
+    font-size: 0.8rem;
+  }
+  
+  .footer {
+    padding: 60px 0 90px; /* offset footer spacing */
+  }
+  
+  .footer__bottom {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+  
+  .footer__bottom-links a {
+    margin: 0 10px;
+  }
+}
+
+/* Full-screen sections on mobile should be auto height */
+@media (max-width: 768px) {
+  #about-preview,
+  #pillars,
+  #why-choose,
+  #featured-products,
+  #project-showcase,
+  #coverage,
+  #testimonials,
+  #faq {
+    min-height: auto;
+    padding: 80px 0;
+  }
+}
